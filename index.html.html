@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Lab: Hukum II Newton — SMAN 1 Luwu Timur</title>
+  <style>
+    :root {
+      --primary: #1E40AF;
+      --primary-dark: #1E3A8A;
+      --primary-light: #DBEAFE;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #E2E8F0;
+      --f-push: #DC2626;
+      --f-fric: #D97706;
+      --f-net: #059669;
+      --accent: #0284C7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 0.9rem 1.25rem;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(255,255,255,0.16);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { font-size: 0.78rem; opacity: 0.9; }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .badge-offline {
+      background: #10B981;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .btn-help {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .btn-help:hover { background: rgba(255,255,255,0.32); }
+
+    nav.tabs {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .tabs-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 0.75rem;
+    }
+    .tab-btn {
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--primary); background: #F1F5F9; }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: #EFF6FF;
+    }
+
+    main {
+      max-width: 1180px;
+      width: 100%;
+      margin: 1.25rem auto;
+      padding: 0 1rem;
+      flex: 1;
+    }
+    .section { display: none; animation: fadeIn 0.25s ease; }
+    .section.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.25rem;
+      box-shadow: 0 1px 4px rgba(15,23,42,0.04);
+      margin-bottom: 1.25rem;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 860px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.1rem;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: #059669; color: #fff; }
+    .btn-warning { background: #D97706; color: #fff; }
+    .btn-danger { background: #DC2626; color: #fff; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); }
+
+    canvas.sim-canvas {
+      width: 100%;
+      background: #F1F5F9;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .sensor-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+      margin: 0.85rem 0;
+    }
+    @media (max-width: 640px) {
+      .sensor-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .sensor-box {
+      background: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 10px;
+      padding: 0.6rem 0.75rem;
+      text-align: center;
+    }
+    .sensor-label { font-size: 0.78rem; color: var(--muted); font-weight: 600; }
+    .sensor-val { font-size: 1.25rem; font-weight: 800; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+
+    .control-group {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 0.35rem;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+    }
+
+    .formula-banner {
+      background: #EFF6FF;
+      border: 1.5px solid #BFDBFE;
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+      text-align: center;
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      margin: 0.75rem 0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      margin-top: 0.5rem;
+    }
+    th, td {
+      border: 1px solid #CBD5E1;
+      padding: 0.55rem 0.6rem;
+      text-align: center;
+    }
+    th { background: #1E40AF; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background: #F8FAFC; }
+
+    input[type="text"], input[type="number"], textarea, select {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      margin-top: 0.25rem;
+    }
+    input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+    .quiz-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      background: #FAFAFA;
+    }
+    .quiz-opt {
+      display: block;
+      padding: 0.45rem 0.65rem;
+      margin: 0.35rem 0;
+      border-radius: 7px;
+      border: 1px solid #E2E8F0;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .quiz-opt:hover { background: #EFF6FF; }
+    .feedback-box {
+      margin-top: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      border-radius: 7px;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .feedback-ok { background: #DCFCE7; color: #166534; border: 1px solid #86EFAC; }
+    .feedback-err { background: #FEE2E2; color: #991B1B; border: 1px solid #FCA5A5; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.55);
+      display: none; align-items: center; justify-content: center; padding: 1rem; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      background: #fff; border-radius: 14px; max-width: 620px; width: 100%;
+      padding: 1.4rem; max-height: 88vh; overflow-y: auto;
+    }
+
+    footer {
+      background: #0F172A;
+      color: #CBD5E1;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.82rem;
+      margin-top: 2rem;
+    }
+
+    @media print {
+      header, nav.tabs, .no-print, footer { display: none !important; }
+      .section { display: none !important; }
+      #sec-lkpd { display: block !important; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">F=ma</div>
+      <div>
+        <h1>VIRTUAL LAB: HUKUM II NEWTON</h1>
+        <p>Fisika Fase F (Kelas XI) • SMAN 1 Luwu Timur • Versi 1.0 Final</p>
+      </div>
+    </div>
+    <div class="header-badges">
+      <span class="badge-offline">● Siap Daring &amp; Luring</span>
+      <button class="btn-help" onclick="toggleHelp(true)">? Panduan</button>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-inner">
+    <button class="tab-btn active" onclick="switchTab('beranda', this)">1. Beranda &amp; Apersepsi</button>
+    <button class="tab-btn" onclick="switchTab('konsep', this)">2. Eksplorasi Konsep</button>
+    <button class="tab-btn" onclick="switchTab('simulator', this)">3. Ruang Lab Virtual</button>
+    <button class="tab-btn" onclick="switchTab('lkpd', this)">4. Grafik &amp; LKPD Digital</button>
+    <button class="tab-btn" onclick="switchTab('tantangan', this)">5. Tantangan &amp; Kuis (10 Soal)</button>
+    <button class="tab-btn" onclick="switchTab('penutup', this)">6. Refleksi &amp; Kredit</button>
+  </div>
+</nav>
+
+<main>
+  <!-- 1. BERANDA & APERSEPSI -->
+  <section id="sec-beranda" class="section active">
+    <div class="card">
+      <div class="card-title">🛒 Misi Apersepsi Kontekstual: Troli Kosong vs Troli Bermuatan</div>
+      <p style="color: var(--muted); margin-bottom: 0.85rem;">
+        Amati simulasi perbandingan berikut: <strong>Mengapa troli belanja yang penuh terasa jauh lebih sulit dipercepat dibandingkan troli kosong ketika didorong dengan besar gaya yang sama?</strong>
+      </p>
+      <canvas id="apersepsiCanvas" class="sim-canvas" width="900" height="230"></canvas>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; margin-top:0.85rem; align-items:center; justify-content:space-between;">
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-primary" onclick="startApersepsi()">▶ Jalankan Perbandingan</button>
+          <button class="btn btn-outline" onclick="resetApersepsi()">↺ Ulang</button>
+        </div>
+        <button class="btn btn-success" onclick="switchTab('konsep', document.querySelectorAll('.tab-btn')[1])">Mulai Eksplorasi Praktikum →</button>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">🎯 Capaian &amp; Tujuan Pembelajaran (Fisika Fase F)</div>
+        <ul style="padding-left: 1.2rem; color: var(--text);">
+          <li>Merancang dan melakukan percobaan virtual dengan memanipulasi variabel bebas (<strong>gaya dorong F</strong> dan <strong>massa benda m</strong>) serta koefisien gesek lintasan (<strong>μ</strong>).</li>
+          <li>Menganalisis hubungan linear antara percepatan dan resultan gaya (<strong>a ∝ ΣF</strong>) serta hubungan berbanding terbalik antara percepatan dan massa (<strong>a ∝ 1/m</strong>) melalui grafik real-time.</li>
+          <li>Menyimpulkan secara empiris persamaan Hukum II Newton (<strong>a = ΣF / m</strong>) dan menerapkannya dalam pemecahan masalah.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">📱 Akses Cepat &amp; QR Code Kelas</div>
+        <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 0.65rem;">
+          Pindai kode QR atau bagikan tautan berikut kepada murid. File HTML ini juga dapat dijalankan <strong>100% tanpa internet (offline)</strong>.
+        </p>
+        <div style="display:flex; gap:1rem; align-items:center; background:#F8FAFC; padding:0.75rem; border-radius:10px; border:1px solid var(--border);">
+          <svg width="78" height="78" viewBox="0 0 100 100" aria-label="QR Code Virtual Lab">
+            <rect width="100" height="100" fill="#fff" stroke="#CBD5E1"/>
+            <rect x="10" y="10" width="26" height="26" fill="none" stroke="#1E40AF" stroke-width="6"/>
+            <rect x="18" y="18" width="10" height="10" fill="#1E40AF"/>
+            <rect x="64" y="10" width="26" height="26" fill="none" stroke="#1E40AF" stroke-width="6"/>
+            <rect x="72" y="18" width="10" height="10" fill="#1E40AF"/>
+            <rect x="10" y="64" width="26" height="26" fill="none" stroke="#1E40AF" stroke-width="6"/>
+            <rect x="18" y="72" width="10" height="10" fill="#1E40AF"/>
+            <rect x="44" y="14" width="10" height="10" fill="#0F172A"/>
+            <rect x="44" y="34" width="12" height="12" fill="#1E40AF"/>
+            <rect x="64" y="46" width="12" height="12" fill="#0F172A"/>
+            <rect x="46" y="64" width="10" height="22" fill="#0F172A"/>
+            <rect x="68" y="70" width="20" height="16" fill="#1E40AF"/>
+          </svg>
+          <div>
+            <div style="font-weight:700; color:var(--primary-dark); font-size:0.95rem;">https://s.id/VirtualLab-Hukum2Newton</div>
+            <div style="font-size:0.8rem; color:var(--muted);">Pengembang: Sabrianto, S.Pd., Gr. (SMAN 1 Luwu Timur)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. EKSPLORASI KONSEP -->
+  <section id="sec-konsep" class="section">
+    <div class="card">
+      <div class="card-title">📐 Diagram Benda Bebas &amp; Konsep Hukum II Newton</div>
+      <div class="grid-2">
+        <div>
+          <p style="margin-bottom:0.75rem;">
+            <strong>Bunyi Hukum II Newton:</strong> <em>"Percepatan yang dihasilkan oleh resultan gaya yang bekerja pada suatu benda berbanding lurus dengan resultan gaya, searah dengan resultan gaya, dan berbanding terbalik dengan massa benda."</em>
+          </p>
+          <div class="formula-banner">a = ΣF / m &nbsp;&nbsp;atau&nbsp;&nbsp; ΣF = m · a</div>
+          <ul style="padding-left:1.2rem; font-size:0.92rem;">
+            <li><span style="color:var(--f-push); font-weight:700;">■ Gaya Dorong / Tarik (F):</span> Gaya luar yang diberikan ke arah kanan (satuan Newton, N).</li>
+            <li><span style="color:var(--f-fric); font-weight:700;">■ Gaya Gesek (f<sub>gesek</sub> = μ · N):</span> Gaya hambat permukaan kasar yang berlawanan arah gerak. Jika F ≤ f<sub>s,maks</sub> saat diam, maka benda tetap diam (a = 0).</li>
+            <li><span style="color:var(--f-net); font-weight:700;">■ Resultan Gaya (ΣF = F − f<sub>gesek</sub>):</span> Gaya bersih penentu percepatan benda.</li>
+          </ul>
+          <div style="margin-top:1rem;">
+            <button class="btn btn-primary" onclick="switchTab('simulator', document.querySelectorAll('.tab-btn')[2])">Masuk ke Ruang Lab Virtual →</button>
+          </div>
+        </div>
+        <div>
+          <canvas id="diagramCanvas" class="sim-canvas" width="460" height="250"></canvas>
+          <p style="font-size:0.82rem; color:var(--muted); text-align:center; margin-top:0.4rem;">
+            Ilustrasi Diagram Benda Bebas: Gaya Normal (N), Gaya Berat (w = m·g), Gaya Dorong (F), dan Gaya Gesek (f).
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. RUANG LAB VIRTUAL -->
+  <section id="sec-simulator" class="section">
+    <div class="card">
+      <div class="card-title">🔬 Simulator Dinamika Hukum II Newton (Lintasan Datar)</div>
+      <canvas id="simCanvas" class="sim-canvas" width="1000" height="260"></canvas>
+
+      <div class="sensor-bar">
+        <div class="sensor-box">
+          <div class="sensor-label">WAKTU (t)</div>
+          <div class="sensor-val" id="valTime">0,00 s</div>
+        </div>
+        <div class="sensor-box">
+          <div class="sensor-label">POSISI (x)</div>
+          <div class="sensor-val" id="valPos">0,00 m</div>
+        </div>
+        <div class="sensor-box">
+          <div class="sensor-label">KECEPATAN (v)</div>
+          <div class="sensor-val" id="valVel">0,00 m/s</div>
+        </div>
+        <div class="sensor-box" style="background:#EFF6FF; border-color:#93C5FD;">
+          <div class="sensor-label">PERCEPATAN (a)</div>
+          <div class="sensor-val" id="valAcc" style="color:#059669;">2,50 m/s²</div>
+        </div>
+      </div>
+
+      <div class="formula-banner" id="liveFormula">
+        ΣF = 50,0 N − 0,0 N = 50,0 N &nbsp;|&nbsp; a = ΣF / m = 50,0 / 20 = 2,50 m/s²
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="control-group">
+            <div class="control-header">
+              <span style="color:var(--f-push);">Gaya Dorong (F)</span>
+              <span id="lblF">50 N</span>
+            </div>
+            <input type="range" id="sliderF" min="0" max="200" step="5" value="50" oninput="updateParams()" />
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <span style="color:var(--primary-dark);">Massa Benda (m)</span>
+              <span id="lblM">20 kg</span>
+            </div>
+            <input type="range" id="sliderM" min="2" max="50" step="2" value="20" oninput="updateParams()" />
+          </div>
+          <div class="control-group">
+            <div class="control-header">
+              <span style="color:var(--f-fric);">Koefisien Gesek Lintasan (μ)</span>
+              <span id="lblMu">0,00 (Licin)</span>
+            </div>
+            <input type="range" id="sliderMu" min="0" max="0.5" step="0.05" value="0" oninput="updateParams()" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div class="control-group">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; cursor:pointer; margin-bottom:0.45rem;">
+              <input type="checkbox" id="chkVectors" checked onchange="drawSim()" style="width:18px; height:18px;" />
+              Tampilkan Panah Vektor &amp; Nilai Gaya (F, f, ΣF)
+            </label>
+            <label style="display:flex; align-items:center; gap:0.5rem; font-weight:600; cursor:pointer;">
+              <input type="checkbox" id="chkSound" checked style="width:18px; height:18px;" />
+              Aktifkan Efek Suara Interaksi
+            </label>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:0.55rem;">
+            <button class="btn btn-primary" onclick="startSim()">▶ Mulai</button>
+            <button class="btn btn-warning" onclick="pauseSim()">⏸ Jeda</button>
+            <button class="btn btn-outline" onclick="resetSim()">↺ Ulang</button>
+            <button class="btn btn-success" onclick="recordData()">＋ Catat Data ke Tabel</button>
+          </div>
+          <div id="recordToast" style="font-size:0.85rem; color:#059669; font-weight:600; margin-top:0.4rem; min-height:1.3rem;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. GRAFIK REAL-TIME & LKPD DIGITAL -->
+  <section id="sec-lkpd" class="section">
+    <div class="card">
+      <div class="card-title">📊 Tabel Perekam Percobaan &amp; Grafik Real-Time</div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.5rem;" class="no-print">
+        <span style="font-size:0.88rem; color:var(--muted);">Klik <strong>"Catat Data ke Tabel"</strong> pada Ruang Lab Virtual untuk merekam setiap percobaan.</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="btn btn-outline" onclick="loadSampleData()">Isi Contoh Data Uji</button>
+          <button class="btn btn-danger" onclick="clearAllData()">🗑 Reset Semua Data</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table id="dataTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Massa m (kg)</th>
+              <th>Gaya Dorong F (N)</th>
+              <th>Koef. Gesek μ</th>
+              <th>Gaya Gesek f (N)</th>
+              <th>Resultan ΣF (N)</th>
+              <th>Percepatan a (m/s²)</th>
+              <th class="no-print">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="dataBody">
+            <tr><td colspan="8" style="color:var(--muted);">Belum ada data percobaan. Silakan lakukan simulasi dan klik "Catat Data ke Tabel".</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid-2" style="margin-top:1.1rem;">
+        <div>
+          <div style="font-weight:700; font-size:0.9rem; text-align:center; margin-bottom:0.35rem; color:var(--primary-dark);">
+            Grafik Hubungan Percepatan (a) terhadap Resultan Gaya (ΣF)
+          </div>
+          <canvas id="chartAF" class="sim-canvas" width="460" height="230"></canvas>
+        </div>
+        <div>
+          <div style="font-weight:700; font-size:0.9rem; text-align:center; margin-bottom:0.35rem; color:var(--primary-dark);">
+            Grafik Hubungan Percepatan (a) terhadap Massa Benda (m)
+          </div>
+          <canvas id="chartAM" class="sim-canvas" width="460" height="230"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">📝 Lembar Kerja Peserta Didik (LKPD) Digital Terintegrasi</div>
+      <div class="grid-2" style="margin-bottom:0.85rem;">
+        <div>
+          <label style="font-weight:700; font-size:0.88rem;">Nama Lengkap Murid / Kelompok *</label>
+          <input type="text" id="studentName" placeholder="Contoh: Andi Pratama (Kelompok 1)" />
+        </div>
+        <div>
+          <label style="font-weight:700; font-size:0.88rem;">Kelas *</label>
+          <input type="text" id="studentClass" placeholder="Contoh: XI MIPA 1 / Fase F" />
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.75rem;">
+        <label style="font-weight:700; font-size:0.9rem;">1. Analisis Percobaan 1 (Massa tetap, Gaya divariasikan): Bagaimana perubahan nilai percepatan (a) ketika gaya dorong diperbesar 2 kali lipat, dan bagaimana bentuk grafiknya?</label>
+        <textarea id="ans1" rows="2" placeholder="Tuliskan hasil pengamatan dan analisis grafik a terhadap ΣF..."></textarea>
+      </div>
+      <div style="margin-bottom:0.75rem;">
+        <label style="font-weight:700; font-size:0.9rem;">2. Analisis Percobaan 2 (Gaya tetap, Massa divariasikan): Bagaimana perubahan nilai percepatan (a) ketika massa benda diperbesar 2 kali lipat, dan bagaimana bentuk grafiknya?</label>
+        <textarea id="ans2" rows="2" placeholder="Tuliskan hasil pengamatan dan analisis grafik a terhadap m..."></textarea>
+      </div>
+      <div style="margin-bottom:0.85rem;">
+        <label style="font-weight:700; font-size:0.9rem;">3. Kesimpulan Hukum II Newton: Rumuskan hubungan antara resultan gaya (ΣF), massa benda (m), dan percepatan (a) berdasarkan eksperimen yang telah dilakukan!</label>
+        <textarea id="ans3" rows="2" placeholder="Tuliskan kesimpulan akhir kelompokmu..."></textarea>
+      </div>
+
+      <div class="no-print" style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+        <button class="btn btn-primary" onclick="printLKPD()">🖨 Simpan / Cetak Laporan LKPD (PDF)</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ZONA TANTANGAN & KUIS EVALUASI -->
+  <section id="sec-tantangan" class="section">
+    <div class="card">
+      <div class="card-title">🏆 Zona Tantangan Praktikum: Misi Tepat Sasaran</div>
+      <p id="challengeDesc" style="font-weight:600; color:var(--primary-dark); margin-bottom:0.65rem;">
+        Misi: Dorong peti bermassa <strong>10 kg</strong> pada lintasan licin (μ = 0) agar mencapai jarak tepat <strong>25,0 m</strong> dalam waktu <strong>5,0 detik</strong>!
+      </p>
+      <canvas id="challengeCanvas" class="sim-canvas" width="900" height="170"></canvas>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-top:0.75rem;">
+        <div style="max-width:220px;">
+          <input type="number" id="challengeInputF" placeholder="Masukkan Gaya F (N)" />
+        </div>
+        <button class="btn btn-success" onclick="testChallenge()">🚀 Uji Solusi Gaya</button>
+        <button class="btn btn-outline" onclick="newChallenge()">🔀 Tantangan Baru</button>
+        <span id="challengeResult" style="font-weight:700; font-size:0.92rem;"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✅ Kuis Evaluasi Mandiri Hukum II Newton (10 Butir Soal)</div>
+      <div id="quizContainer"></div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.65rem; align-items:center; margin-top:0.75rem;">
+        <button class="btn btn-primary" onclick="gradeQuiz()">Periksa Jawaban &amp; Hitung Skor</button>
+        <button class="btn btn-outline" onclick="renderQuiz()">Ulangi Kuis</button>
+        <span id="quizScoreBox" style="font-weight:800; font-size:1.05rem; color:var(--primary-dark);"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. PENUTUP, REFLEKSI & KREDIT -->
+  <section id="sec-penutup" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">💡 Rangkuman &amp; Refleksi Pembelajaran</div>
+        <p style="font-size:0.92rem; margin-bottom:0.75rem;">
+          Selamat! Kamu telah menyelesaikan seluruh tahapan penyelidikan virtual Hukum II Newton. Ingat kembali tiga poin utama:
+        </p>
+        <ol style="padding-left:1.25rem; font-size:0.92rem; margin-bottom:0.85rem;">
+          <li>Jika resultan gaya pada benda nol (<strong>ΣF = 0</strong>), percepatan benda nol (diam atau bergerak lurus beraturan).</li>
+          <li>Percepatan berbanding lurus dengan resultan gaya (<strong>a ∝ ΣF</strong>) saat massa tetap.</li>
+          <li>Percepatan berbanding terbalik dengan massa benda (<strong>a ∝ 1/m</strong>) saat resultan gaya tetap.</li>
+        </ol>
+        <label style="font-weight:700; font-size:0.88rem;">Refleksi Singkat Murid (Apa hal paling menarik yang kamu pahami hari ini?)</label>
+        <textarea id="refleksiText" rows="3" placeholder="Tuliskan refleksi belajarmu di sini..."></textarea>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📜 Informasi Karya &amp; Atribusi Hak Cipta Aset</div>
+        <ul style="padding-left:1.2rem; font-size:0.88rem; color:var(--muted);">
+          <li><strong>Judul Karya:</strong> Virtual Lab: Hukum II Newton (Versi 1.0 Final)</li>
+          <li><strong>Pengembang:</strong> Sabrianto, S.Pd., Gr. — Guru Fisika SMAN 1 Luwu Timur (Program 10.000 Karya Digital Guru Dinas Pendidikan Provinsi Sulawesi Selatan Tahun 2026).</li>
+          <li><strong>Lisensi Konten &amp; Simulasi:</strong> Karya Orisinal Pengembang dengan lisensi <em>Creative Commons CC BY-NC 4.0</em> untuk pemanfaatan pendidikan non-komersial.</li>
+          <li><strong>Aset Visual &amp; Audio:</strong> Grafis vektor SVG kustom pengembang, aset visual edukasi Canva Education, serta sintesis Web Audio API bebas royalti (CC0).</li>
+          <li><strong>Referensi Kalibrasi Fisika:</strong> Capaian Pembelajaran Fisika Fase F Kurikulum Merdeka &amp; PhET Interactive Simulations (CC BY 4.0).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- MODAL PANDUAN -->
+<div class="modal-backdrop" id="helpModal" onclick="if(event.target===this) toggleHelp(false)">
+  <div class="modal-box">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
+      <h3 style="color:var(--primary-dark);">📘 Panduan Penggunaan Virtual Lab</h3>
+      <button class="btn btn-outline" style="padding:0.25rem 0.65rem;" onclick="toggleHelp(false)">✕</button>
+    </div>
+    <p style="font-size:0.9rem; margin-bottom:0.6rem;">
+      <strong>Mode Daring &amp; Luring (Offline Ready):</strong> Aplikasi ini berjalan mandiri dalam satu file HTML tanpa memerlukan koneksi internet setelah diunduh.
+    </p>
+    <ol style="padding-left:1.25rem; font-size:0.9rem; margin-bottom:0.9rem;">
+      <li><strong>Beranda &amp; Apersepsi:</strong> Amati simulasi perbedaan percepatan troli kosong dan bermuatan.</li>
+      <li><strong>Eksplorasi Konsep:</strong> Pahami simbol vektor gaya dorong, gaya gesek, dan resultan gaya.</li>
+      <li><strong>Ruang Lab Virtual:</strong> Geser slider Gaya (F), Massa (m), dan Koefisien Gesek (μ), lalu klik <em>Mulai</em> dan <em>Catat Data ke Tabel</em>.</li>
+      <li><strong>Grafik &amp; LKPD Digital:</strong> Amati kurva linear (a-F) dan hiperbolik (a-m) otomatis, isi identitas dan analisis, lalu klik <em>Simpan / Cetak Laporan LKPD (PDF)</em>.</li>
+      <li><strong>Tantangan &amp; Kuis:</strong> Selesaikan misi target jarak dan kerjakan 10 butir soal evaluasi mandiri.</li>
+    </ol>
+    <button class="btn btn-primary" style="width:100%;" onclick="toggleHelp(false)">Mengerti, Mulai Belajar</button>
+  </div>
+</div>
+
+<footer>
+  © 2026 Sabrianto, S.Pd., Gr. — SMAN 1 Luwu Timur | Program 10.000 Karya Digital Guru Dinas Pendidikan Provinsi Sulawesi Selatan
+</footer>
+
+<script>
+  // Audio click feedback (Web Audio API - zero external file)
+  function playBeep(freq = 520, dur = 0.06) {
+    const chk = document.getElementById('chkSound');
+    if (chk && !chk.checked) return;
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.08, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  function toggleHelp(open) {
+    playBeep(600);
+    document.getElementById('helpModal').classList.toggle('open', open);
+  }
+
+  function switchTab(id, btn) {
+    playBeep(520);
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    if (btn) btn.classList.add('active');
+    if (id === 'konsep') drawDiagram();
+    if (id === 'simulator') drawSim();
+    if (id === 'lkpd') renderCharts();
+    if (id === 'tantangan') drawChallenge(0);
+  }
+
+  // 1. APERSEPSI ANIMATION
+  let apAnim = null, apT = 0;
+  function drawApersepsi() {
+    const c = document.getElementById('apersepsiCanvas');
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    // Track 1 (Top - Empty trolley m=10kg, F=40N -> a=4 m/s^2)
+    ctx.fillStyle = '#E2E8F0';
+    ctx.fillRect(30, 95, 840, 8);
+    // Track 2 (Bottom - Loaded trolley m=40kg, F=40N -> a=1 m/s^2)
+    ctx.fillRect(30, 195, 840, 8);
+
+    const x1 = Math.min(760, 50 + 0.5 * 4 * apT * apT * 18);
+    const x2 = Math.min(760, 50 + 0.5 * 1 * apT * apT * 18);
+
+    // Trolley 1
+    ctx.fillStyle = '#DBEAFE';
+    ctx.strokeStyle = '#1E40AF';
+    ctx.lineWidth = 2.5;
+    ctx.fillRect(x1, 45, 75, 42);
+    ctx.strokeRect(x1, 45, 75, 42);
+    ctx.fillStyle = '#0F172A';
+    ctx.beginPath(); ctx.arc(x1+16, 91, 6, 0, Math.PI*2); ctx.arc(x1+59, 91, 6, 0, Math.PI*2); ctx.fill();
+    ctx.font = 'bold 13px sans-serif';
+    ctx.fillText('Troli Kosong (m = 10 kg) | F = 40 N → a = 4,0 m/s²', 40, 30);
+
+    // Trolley 2
+    ctx.fillStyle = '#FEF3C7';
+    ctx.strokeStyle = '#D97706';
+    ctx.fillRect(x2, 145, 75, 42);
+    ctx.strokeRect(x2, 145, 75, 42);
+    // Boxes inside
+    ctx.fillStyle = '#F59E0B';
+    ctx.fillRect(x2+8, 128, 26, 17);
+    ctx.fillRect(x2+38, 128, 26, 17);
+    ctx.fillStyle = '#0F172A';
+    ctx.beginPath(); ctx.arc(x2+16, 191, 6, 0, Math.PI*2); ctx.arc(x2+59, 191, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillText('Troli Bermuatan (m = 40 kg) | F = 40 N → a = 1,0 m/s²', 40, 118);
+  }
+  function startApersepsi() {
+    playBeep(640);
+    if (apAnim) cancelAnimationFrame(apAnim);
+    let last = performance.now();
+    function step(now) {
+      const dt = (now - last) / 1000;
+      last = now;
+      apT += dt;
+      drawApersepsi();
+      if (apT < 4.5) apAnim = requestAnimationFrame(step);
+    }
+    apAnim = requestAnimationFrame(step);
+  }
+  function resetApersepsi() {
+    playBeep(440);
+    if (apAnim) cancelAnimationFrame(apAnim);
+    apT = 0;
+    drawApersepsi();
+  }
+
+  // 2. DIAGRAM BENDA BEBAS
+  function drawDiagram() {
+    const c = document.getElementById('diagramCanvas');
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    // Floor
+    ctx.fillStyle = '#CBD5E1';
+    ctx.fillRect(30, 175, 400, 10);
+    // Block
+    ctx.fillStyle = '#1E40AF';
+    ctx.fillRect(185, 110, 90, 65);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 16px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('m', 230, 148);
+
+    // Vectors
+    drawArrow(ctx, 230, 110, 230, 40, '#0284C7', 'N (Normal)');
+    drawArrow(ctx, 230, 175, 230, 235, '#475569', 'w = m·g');
+    drawArrow(ctx, 275, 142, 390, 142, '#DC2626', 'F (Dorong)');
+    drawArrow(ctx, 185, 142, 95, 142, '#D97706', 'f (Gesek)');
+    ctx.textAlign = 'left';
+  }
+
+  function drawArrow(ctx, x1, y1, x2, y2, color, label) {
+    const head = 10;
+    const angle = Math.atan2(y2 - y1, x2 - x1);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+    ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+    ctx.closePath();
+    ctx.fill();
+
+    if (label) {
+      ctx.font = 'bold 12px sans-serif';
+      const offsetY = (y1 === y2) ? -10 : 4;
+      const offsetX = (x1 === x2) ? 8 : -20;
+      ctx.fillText(label, (x1 + x2) / 2 + offsetX, (y1 + y2) / 2 + offsetY);
+    }
+  }
+
+  // 3. SIMULATOR DINAMIKA
+  let F = 50, m = 20, mu = 0;
+  let simTime = 0, simPos = 0, simVel = 0, simAcc = 2.5, fFric = 0, fNet = 50;
+  let simRunning = false, simRaf = null, lastTs = null;
+  const g = 10; // m/s^2
+
+  function calcPhysics() {
+    F = parseFloat(document.getElementById('sliderF').value);
+    m = parseFloat(document.getElementById('sliderM').value);
+    mu = parseFloat(document.getElementById('sliderMu').value);
+
+    const maxFric = mu * m * g;
+    if (simVel === 0 && F <= maxFric) {
+      fFric = F;
+      fNet = 0;
+      simAcc = 0;
+    } else {
+      fFric = maxFric;
+      fNet = Math.max(0, F - fFric);
+      simAcc = fNet / m;
+    }
+  }
+
+  function updateParams() {
+    calcPhysics();
+    document.getElementById('lblF').textContent = F + ' N';
+    document.getElementById('lblM').textContent = m + ' kg';
+    document.getElementById('lblMu').textContent = mu.toFixed(2).replace('.', ',') + (mu === 0 ? ' (Licin)' : ' (Kasar)');
+    updateReadouts();
+    drawSim();
+  }
+
+  function updateReadouts() {
+    document.getElementById('valTime').textContent = simTime.toFixed(2).replace('.', ',') + ' s';
+    document.getElementById('valPos').textContent = simPos.toFixed(2).replace('.', ',') + ' m';
+    document.getElementById('valVel').textContent = simVel.toFixed(2).replace('.', ',') + ' m/s';
+    document.getElementById('valAcc').textContent = simAcc.toFixed(2).replace('.', ',') + ' m/s²';
+    document.getElementById('liveFormula').innerHTML =
+      `ΣF = ${F.toFixed(1).replace('.', ',')} N − ${fFric.toFixed(1).replace('.', ',')} N = ${fNet.toFixed(1).replace('.', ',')} N &nbsp;|&nbsp; a = ΣF / m = ${fNet.toFixed(1).replace('.', ',')} / ${m} = <span style="color:#059669;">${simAcc.toFixed(2).replace('.', ',')} m/s²</span>`;
+  }
+
+  function drawSim() {
+    const c = document.getElementById('simCanvas');
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    // Sky/Lab grid
+    ctx.strokeStyle = '#E2E8F0';
+    ctx.lineWidth = 1;
+    for (let gx = 40; gx < c.width; gx += 40) {
+      ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, 200); ctx.stroke();
+    }
+
+    // Track surface
+    ctx.fillStyle = mu === 0 ? '#BAE6FD' : '#CBD5E1';
+    ctx.fillRect(20, 200, c.width - 40, 14);
+    if (mu > 0) {
+      ctx.fillStyle = '#64748B';
+      for (let rx = 25; rx < c.width - 30; rx += 14) {
+        ctx.fillRect(rx, 202, 6, 4);
+      }
+    }
+
+    // Distance markers (0m to 50m)
+    const scalePxPerM = 16;
+    const startX = 70;
+    ctx.fillStyle = '#475569';
+    ctx.font = '12px sans-serif';
+    for (let dist = 0; dist <= 50; dist += 5) {
+      const mx = startX + dist * scalePxPerM;
+      ctx.fillRect(mx, 214, 2, 8);
+      ctx.fillText(dist + 'm', mx - 10, 236);
+    }
+
+    // Box size proportional to mass
+    const boxW = 54 + m * 0.75;
+    const boxH = 44 + m * 0.55;
+    const boxX = Math.min(c.width - boxW - 30, startX + simPos * scalePxPerM);
+    const boxY = 200 - boxH;
+
+    // Cart/Block
+    ctx.fillStyle = '#1E40AF';
+    ctx.strokeStyle = '#0F172A';
+    ctx.lineWidth = 2;
+    ctx.fillRect(boxX, boxY, boxW, boxH - 8);
+    ctx.strokeRect(boxX, boxY, boxW, boxH - 8);
+
+    // Wheels
+    ctx.fillStyle = '#0F172A';
+    ctx.beginPath();
+    ctx.arc(boxX + 14, 195, 6, 0, Math.PI * 2);
+    ctx.arc(boxX + boxW - 14, 195, 6, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Mass text
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 14px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(m + ' kg', boxX + boxW / 2, boxY + (boxH - 8) / 2 + 5);
+    ctx.textAlign = 'left';
+
+    // Vectors (Improved non-overlapping label placement per LK-5)
+    if (document.getElementById('chkVectors').checked) {
+      const cy = boxY + (boxH - 8) / 2;
+      if (F > 0) {
+        const lenF = Math.max(36, F * 0.85);
+        drawArrow(ctx, boxX + boxW, cy, boxX + boxW + lenF, cy, '#DC2626', '');
+        ctx.fillStyle = '#DC2626';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(`F = ${F} N`, boxX + boxW + 8, cy - 12);
+      }
+      if (fFric > 0) {
+        const lenFric = Math.max(32, fFric * 0.85);
+        drawArrow(ctx, boxX, cy + 8, boxX - lenFric, cy + 8, '#D97706', '');
+        ctx.fillStyle = '#D97706';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(`f = ${fFric.toFixed(1)} N`, Math.max(10, boxX - lenFric), cy + 26);
+      }
+      if (fNet > 0) {
+        const lenNet = Math.max(36, fNet * 0.85);
+        drawArrow(ctx, boxX + boxW / 2, boxY - 16, boxX + boxW / 2 + lenNet, boxY - 16, '#059669', '');
+        ctx.fillStyle = '#059669';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(`ΣF = ${fNet.toFixed(1)} N`, boxX + boxW / 2, boxY - 26);
+      }
+    }
+  }
+
+  function startSim() {
+    playBeep(660);
+    if (simRunning) return;
+    calcPhysics();
+    simRunning = true;
+    lastTs = performance.now();
+    function loop(now) {
+      if (!simRunning) return;
+      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      lastTs = now;
+      simTime += dt;
+      simVel += simAcc * dt;
+      simPos += simVel * dt;
+      updateReadouts();
+      drawSim();
+      if (simPos >= 50) {
+        simRunning = false;
+        return;
+      }
+      simRaf = requestAnimationFrame(loop);
+    }
+    simRaf = requestAnimationFrame(loop);
+  }
+
+  function pauseSim() {
+    playBeep(480);
+    simRunning = false;
+    if (simRaf) cancelAnimationFrame(simRaf);
+  }
+
+  function resetSim() {
+    playBeep(400);
+    pauseSim();
+    simTime = 0;
+    simPos = 0;
+    simVel = 0;
+    calcPhysics();
+    updateReadouts();
+    drawSim();
+  }
+
+  // 4. DATA TABLE & CHARTS
+  let records = [];
+
+  function recordData() {
+    playBeep(740, 0.09);
+    calcPhysics();
+    records.push({ m, F, mu, fFric, fNet, a: simAcc });
+    renderTable();
+    renderCharts();
+    const toast = document.getElementById('recordToast');
+    toast.textContent = `✓ Data ke-${records.length} tercatat (m=${m} kg, ΣF=${fNet.toFixed(1)} N, a=${simAcc.toFixed(2)} m/s²). Lihat tab Grafik & LKPD!`;
+    setTimeout(() => { toast.textContent = ''; }, 4000);
+  }
+
+  function deleteRow(idx) {
+    playBeep(420);
+    records.splice(idx, 1);
+    renderTable();
+    renderCharts();
+  }
+
+  function clearAllData() {
+    if (records.length === 0) return;
+    if (confirm('Hapus seluruh baris data percobaan dari tabel?')) {
+      playBeep(360);
+      records = [];
+      renderTable();
+      renderCharts();
+    }
+  }
+
+  function loadSampleData() {
+    playBeep(620);
+    records = [
+      { m: 10, F: 20, mu: 0, fFric: 0, fNet: 20, a: 2.00 },
+      { m: 10, F: 40, mu: 0, fFric: 0, fNet: 40, a: 4.00 },
+      { m: 10, F: 60, mu: 0, fFric: 0, fNet: 60, a: 6.00 },
+      { m: 20, F: 60, mu: 0, fFric: 0, fNet: 60, a: 3.00 },
+      { m: 30, F: 60, mu: 0, fFric: 0, fNet: 60, a: 2.00 }
+    ];
+    renderTable();
+    renderCharts();
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('dataBody');
+    if (records.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--muted);">Belum ada data percobaan. Silakan lakukan simulasi dan klik "Catat Data ke Tabel".</td></tr>';
+      return;
+    }
+    tbody.innerHTML = records.map((r, i) => `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${r.m}</td>
+        <td>${r.F.toFixed(1)}</td>
+        <td>${r.mu.toFixed(2)}</td>
+        <td>${r.fFric.toFixed(1)}</td>
+        <td>${r.fNet.toFixed(1)}</td>
+        <td><strong>${r.a.toFixed(2)}</strong></td>
+        <td class="no-print"><button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.78rem;" onclick="deleteRow(${i})">Hapus</button></td>
+      </tr>
+    `).join('');
+  }
+
+  function drawScatterChart(canvasId, points, xLabel, yLabel, color) {
+    const c = document.getElementById(canvasId);
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+
+    const padL = 50, padB = 38, padT = 20, padR = 20;
+    const w = c.width - padL - padR;
+    const h = c.height - padT - padB;
+
+    // Axes
+    ctx.strokeStyle = '#334155';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(padL, padT);
+    ctx.lineTo(padL, padT + h);
+    ctx.lineTo(padL + w, padT + h);
+    ctx.stroke();
+
+    ctx.fillStyle = '#334155';
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(yLabel, 8, padT + 10);
+    ctx.fillText(xLabel, padL + w / 2 - 40, c.height - 8);
+
+    if (points.length === 0) {
+      ctx.fillStyle = '#64748B';
+      ctx.font = '12px sans-serif';
+      ctx.fillText('Rekam data percobaan untuk menampilkan grafik', padL + 45, padT + h / 2);
+      return;
+    }
+
+    const sorted = [...points].sort((a, b) => a.x - b.x);
+    const maxX = Math.max(10, ...sorted.map(p => p.x)) * 1.15;
+    const maxY = Math.max(5, ...sorted.map(p => p.y)) * 1.15;
+
+    // Line
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    sorted.forEach((p, idx) => {
+      const px = padL + (p.x / maxX) * w;
+      const py = padT + h - (p.y / maxY) * h;
+      if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    });
+    ctx.stroke();
+
+    // Dots & labels
+    sorted.forEach(p => {
+      const px = padL + (p.x / maxX) * w;
+      const py = padT + h - (p.y / maxY) * h;
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(px, py, 5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '11px sans-serif';
+      ctx.fillText(`(${p.x.toFixed(0)}, ${p.y.toFixed(2)})`, px + 6, py - 6);
+    });
+  }
+
+  function renderCharts() {
+    drawScatterChart('chartAF', records.map(r => ({ x: r.fNet, y: r.a })), 'Resultan Gaya ΣF (N)', 'a (m/s²)', '#DC2626');
+    drawScatterChart('chartAM', records.map(r => ({ x: r.m, y: r.a })), 'Massa Benda m (kg)', 'a (m/s²)', '#059669');
+  }
+
+  function printLKPD() {
+    const nama = document.getElementById('studentName').value.trim();
+    const kelas = document.getElementById('studentClass').value.trim();
+    if (!nama || !kelas) {
+      alert('Mohon isi Nama Lengkap Murid dan Kelas terlebih dahulu sebelum mencetak laporan LKPD!');
+      return;
+    }
+    window.print();
+  }
+
+  // 5. ZONA TANTANGAN
+  let chMass = 10, chTargetX = 25, chTargetT = 5;
+  function newChallenge() {
+    playBeep(580);
+    const presets = [
+      { m: 10, x: 25, t: 5 },   // a=2 -> F=20 N
+      { m: 20, x: 36, t: 6 },   // a=2 -> F=40 N
+      { m: 15, x: 48, t: 4 },   // a=6 -> F=90 N
+      { m: 25, x: 50, t: 5 }    // a=4 -> F=100 N
+    ];
+    const pick = presets[Math.floor(Math.random() * presets.length)];
+    chMass = pick.m; chTargetX = pick.x; chTargetT = pick.t;
+    document.getElementById('challengeDesc').innerHTML =
+      `Misi: Dorong peti bermassa <strong>${chMass} kg</strong> pada lintasan licin (μ = 0) agar mencapai jarak tepat <strong>${chTargetX},0 m</strong> dalam waktu <strong>${chTargetT},0 detik</strong>!`;
+    document.getElementById('challengeResult').textContent = '';
+    document.getElementById('challengeInputF').value = '';
+    drawChallenge(0);
+  }
+
+  function drawChallenge(xPos) {
+    const c = document.getElementById('challengeCanvas');
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.fillStyle = '#CBD5E1';
+    ctx.fillRect(30, 130, 840, 10);
+
+    const scale = 14;
+    const startX = 60;
+    const targetPx = startX + chTargetX * scale;
+
+    // Flag target
+    ctx.strokeStyle = '#DC2626';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(targetPx, 65); ctx.lineTo(targetPx, 130); ctx.stroke();
+    ctx.fillStyle = '#DC2626';
+    ctx.beginPath(); ctx.moveTo(targetPx, 65); ctx.lineTo(targetPx + 24, 75); ctx.lineTo(targetPx, 85); ctx.fill();
+    ctx.font = 'bold 12px sans-serif';
+    ctx.fillText(`Target: ${chTargetX} m`, targetPx - 25, 56);
+
+    // Box
+    const bx = Math.min(810, startX + xPos * scale);
+    ctx.fillStyle = '#0284C7';
+    ctx.fillRect(bx, 88, 48, 42);
+    ctx.fillStyle = '#fff';
+    ctx.fillText(chMass + 'kg', bx + 8, 114);
+  }
+
+  function testChallenge() {
+    const userF = parseFloat(document.getElementById('challengeInputF').value);
+    if (isNaN(userF) || userF <= 0) {
+      alert('Masukkan nilai gaya dorong (N) yang valid!');
+      return;
+    }
+    const a = userF / chMass;
+    const xReached = 0.5 * a * chTargetT * chTargetT;
+    drawChallenge(xReached);
+    const res = document.getElementById('challengeResult');
+    if (Math.abs(xReached - chTargetX) <= 0.5) {
+      playBeep(820, 0.15);
+      res.style.color = '#059669';
+      res.textContent = `🎉 TEPAT SASARAN! Dengan F = ${userF} N, percepatan a = ${a.toFixed(2)} m/s² dan jarak tempuh x = ${xReached.toFixed(1)} m.`;
+    } else {
+      playBeep(300, 0.15);
+      res.style.color = '#DC2626';
+      res.textContent = `❌ Belum tepat (jarak tercapai ${xReached.toFixed(1)} m). Gunakan rumus x = ½·a·t² dan F = m·a!`;
+    }
+  }
+
+  // 5B. KUIS 10 SOAL
+  const quizData = [
+    { q: "1. Jika resultan gaya yang bekerja pada sebuah benda diperbesar menjadi 3 kali semula pada massa tetap, maka percepatan benda akan menjadi...", opts: ["1/3 kali semula", "Tetap sama", "3 kali semula", "9 kali semula"], ans: 2, exp: "Percepatan berbanding lurus dengan resultan gaya (a ∝ ΣF)." },
+    { q: "2. Sebuah balok bermassa 15 kg ditarik di atas lantai licin dengan gaya mendatar 60 N. Berapakah percepatan balok tersebut?", opts: ["0,25 m/s²", "4,0 m/s²", "45 m/s²", "900 m/s²"], ans: 1, exp: "a = ΣF / m = 60 N / 15 kg = 4,0 m/s²." },
+    { q: "3. Grafik hubungan antara percepatan (a) pada sumbu vertikal dan massa benda (m) pada sumbu horizontal untuk gaya tetap berbentuk...", opts: ["Garis lurus naik dari titik asal", "Garis mendatar sejajar sumbu-x", "Kurva lengkung menurun (hiperbolik)", "Garis lurus menurun memotong sumbu"], ans: 2, exp: "Karena a = F/m, percepatan berbanding terbalik dengan massa sehingga membentuk kurva hiperbolik." },
+    { q: "4. Sebuah benda bermassa 10 kg berada di atas lantai kasar (μ = 0,3; g = 10 m/s²). Jika benda didorong dengan gaya mendatar 25 N, bagaimana keadaan gerak benda?", opts: ["Bergerak dengan a = 2,5 m/s²", "Bergerak dengan a = 0,5 m/s²", "Tetap diam (a = 0 m/s²)", "Bergerak dengan kecepatan tetap"], ans: 2, exp: "Gaya gesek maksimum f_maks = μ·m·g = 0,3 × 10 × 10 = 30 N. Karena F (25 N) < 30 N, benda tetap diam." },
+    { q: "5. Benda bermassa 8 kg mengalami percepatan 3 m/s² di lintasan licin. Jika di atasnya ditambahkan beban 4 kg dengan gaya dorong tetap, percepatannya menjadi...", opts: ["1,5 m/s²", "2,0 m/s²", "3,0 m/s²", "4,5 m/s²"], ans: 1, exp: "Gaya F = m₁·a₁ = 8 × 3 = 24 N. Massa total baru = 8 + 4 = 12 kg, maka a₂ = 24 / 12 = 2,0 m/s²." },
+    { q: "6. Dua gaya masing-masing 45 N ke kanan dan 15 N ke kiri bekerja pada benda bermassa 6 kg. Percepatan benda adalah...", opts: ["2,5 m/s² ke kiri", "5,0 m/s² ke kanan", "7,5 m/s² ke kanan", "10 m/s² ke kanan"], ans: 1, exp: "ΣF = 45 − 15 = 30 N ke kanan. a = 30 / 6 = 5,0 m/s² ke kanan." },
+    { q: "7. Mengapa truk bermuatan penuh membutuhkan jarak pengereman lebih panjang dibandingkan mobil kecil pada kelajuan yang sama?", opts: ["Karena gaya gravitasi tidak bekerja pada truk", "Karena massa truk besar sehingga perlambatan a = F/m lebih kecil", "Karena koefisien gesek ban truk selalu nol", "Karena truk tidak memiliki inersia"], ans: 1, exp: "Sesuai a = ΣF / m, massa yang jauh lebih besar menghasilkan perlambatan lebih kecil untuk gaya rem tertentu." },
+    { q: "8. Pada grafik linear percepatan (a) terhadap resultan gaya (ΣF), kemiringan (gradien) garis grafik menyatakan nilai...", opts: ["Massa benda (m)", "Kebalikan massa benda (1/m)", "Kecepatan akhir benda (v)", "Koefisien gesek (μ)"], ans: 1, exp: "Gradien Δa / ΔF = 1 / m." },
+    { q: "9. Sebuah peti 20 kg didorong gaya 100 N di lantai kasar dengan gaya gesek kinetis 40 N. Berapa kecepatan peti setelah bergerak 4 detik dari keadaan diam?", opts: ["3 m/s", "8 m/s", "12 m/s", "20 m/s"], ans: 2, exp: "ΣF = 100 − 40 = 60 N → a = 60/20 = 3 m/s². Kecepatan v = a·t = 3 × 4 = 12 m/s." },
+    { q: "10. Pernyataan yang BENAR mengenai arah percepatan suatu benda menurut Hukum II Newton adalah...", opts: ["Selalu berlawanan arah dengan gaya gesek", "Selalu searah dengan kecepatan awal benda", "Selalu searah dengan resultan gaya (ΣF) yang bekerja", "Selalu mengarah ke bawah menuju pusat bumi"], ans: 2, exp: "Percepatan (a) merupakan besaran vektor yang arahnya selalu sama dengan arah resultan gaya (ΣF)." }
+  ];
+
+  function renderQuiz() {
+    document.getElementById('quizScoreBox').textContent = '';
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = quizData.map((item, idx) => `
+      <div class="quiz-card">
+        <div style="font-weight:700; margin-bottom:0.45rem;">${item.q}</div>
+        ${item.opts.map((opt, oIdx) => `
+          <label class="quiz-opt">
+            <input type="radio" name="q_${idx}" value="${oIdx}" /> ${String.fromCharCode(65 + oIdx)}. ${opt}
+          </label>
+        `).join('')}
+        <div class="feedback-box" id="fb_${idx}"></div>
+      </div>
+    `).join('');
+  }
+
+  function gradeQuiz() {
+    playBeep(700, 0.1);
+    let score = 0;
+    quizData.forEach((item, idx) => {
+      const sel = document.querySelector(`input[name="q_${idx}"]:checked`);
+      const fb = document.getElementById(`fb_${idx}`);
+      fb.style.display = 'block';
+      if (sel && parseInt(sel.value) === item.ans) {
+        score += 10;
+        fb.className = 'feedback-box feedback-ok';
+        fb.textContent = '✓ Benar! ' + item.exp;
+      } else {
+        fb.className = 'feedback-box feedback-err';
+        fb.textContent = `✕ Kurang tepat (Jawaban: ${String.fromCharCode(65 + item.ans)}). ${item.exp}`;
+      }
+    });
+    const status = score >= 75 ? 'TUNTAS KKTP (≥ 75)' : 'Perlu Penguatan Konsep';
+    document.getElementById('quizScoreBox').textContent = `Skor Akhir: ${score} / 100 — ${status}`;
+  }
+
+  // Init
+  window.onload = function () {
+    drawApersepsi();
+    drawDiagram();
+    updateParams();
+    renderCharts();
+    newChallenge();
+    renderQuiz();
+  };
+</script>
+</body>
+</html>
